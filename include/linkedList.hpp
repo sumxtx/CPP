@@ -1,14 +1,12 @@
 #include <iostream>
 
-using namespace std;
-
-class Node
+class LLNode
 {
   public:
     int value;
-    Node *next;
+    LLNode *next;
 
-    Node(int value)
+    LLNode(int value)
     {
       this->value = value;
       next = nullptr;
@@ -19,8 +17,8 @@ class LinkedList
 {
   private:
 
-    Node *head;
-    Node *tail;
+    LLNode *head;
+    LLNode *tail;
     int length;
 
   public:
@@ -33,7 +31,7 @@ class LinkedList
 
     void deleteLast();
     void deleteFirst();
-    Node *getIndex(int index);
+    LLNode *getIndex(int index);
     bool insertAt(int index, int value);
     void deleteAt(int index);
     bool setValueAt(int index, int value);

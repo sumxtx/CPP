@@ -21,7 +21,7 @@ int main()
   myLinkedList->append(21);
   myLinkedList->append(23);
   myLinkedList->printList();
-  cout << myLinkedList->getIndex(3)->value << endl;
+  std::cout << myLinkedList->getIndex(3)->value << std::endl;
   myLinkedList->setValueAt(3, 47);
   myLinkedList->printList();
   myLinkedList->deleteAt(1);

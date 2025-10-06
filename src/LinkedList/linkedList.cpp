@@ -2,15 +2,15 @@
 
 LinkedList::LinkedList(int value)
 {
-  Node *newNode = new Node(value);
-  head = newNode;
-  tail = newNode;
+  LLNode *newLLNode = new LLNode(value);
+  head = newLLNode;
+  tail = newLLNode;
   length = 1;
 }
 
 LinkedList::~LinkedList()
 {
-  Node *temp = head;
+  LLNode *temp = head;
   while(head)
   {
     head = head->next;
@@ -21,7 +21,7 @@ LinkedList::~LinkedList()
 
 void LinkedList::printList()
 {
-  Node *temp = head;
+  LLNode *temp = head;
   while(temp)
   {
     std::cout << temp->value << " -> ";
@@ -32,16 +32,16 @@ void LinkedList::printList()
 
 void LinkedList::append(int value)
 {
-  Node *newNode = new Node(value);
+  LLNode *newLLNode = new LLNode(value);
   if(length == 0)
   {
-    head = newNode;
-    tail = newNode;
+    head = newLLNode;
+    tail = newLLNode;
   }
   else
   {
-    tail->next = newNode;
-    tail = newNode;
+    tail->next = newLLNode;
+    tail = newLLNode;
   }
   length++;
 }
@@ -50,7 +50,7 @@ void LinkedList::deleteLast()
 {
   if(length == 0)
     return;
-  Node *temp = head;
+  LLNode *temp = head;
   if (length == 1)
   {
     head = nullptr;
@@ -58,7 +58,7 @@ void LinkedList::deleteLast()
   }
   else
   {
-    Node *pre = head;
+    LLNode *pre = head;
     while(temp->next)
     {
       pre = temp;
@@ -73,16 +73,16 @@ void LinkedList::deleteLast()
 
 void LinkedList::prepend(int value)
 {
-  Node *newNode = new Node(value);
+  LLNode *newLLNode = new LLNode(value);
   if(length == 0)
   {
-    head = newNode;
-    tail = newNode;
+    head = newLLNode;
+    tail = newLLNode;
   }
   else
   {
-    newNode->next = head;
-    head = newNode;
+    newLLNode->next = head;
+    head = newLLNode;
   }
   length++;
 }
@@ -91,7 +91,7 @@ void LinkedList::deleteFirst()
 {
   if (length == 0)
     return ;
-  Node *temp = head;
+  LLNode *temp = head;
   if (length == 1)
   {
     head = nullptr;
@@ -105,11 +105,11 @@ void LinkedList::deleteFirst()
   length--;
 }
 
-Node* LinkedList::getIndex(int index)
+LLNode* LinkedList::getIndex(int index)
 {
   if(index < 0 || index >= length)
     return nullptr;
-  Node *temp = head;
+  LLNode *temp = head;
   for (int i = 0; i < index; i++)
   {
     temp = temp->next;
@@ -119,7 +119,7 @@ Node* LinkedList::getIndex(int index)
 
 bool LinkedList::setValueAt(int index, int value)
 {
-  Node *temp = getIndex(index);
+  LLNode *temp = getIndex(index);
   if (temp)
   {
     temp->value = value;
@@ -142,10 +142,10 @@ bool LinkedList::insertAt(int index, int value)
     append(value);
     return true;
   }
-  Node *newNode = new Node(value);
-  Node *temp = getIndex(index -1);
-  newNode->next = temp->next;
-  temp->next = newNode;
+  LLNode *newLLNode = new LLNode(value);
+  LLNode *temp = getIndex(index -1);
+  newLLNode->next = temp->next;
+  temp->next = newLLNode;
   return true;
 }
 
@@ -157,8 +157,8 @@ void LinkedList::deleteAt(int index)
     return deleteFirst();
   if (index == length -1)
     return deleteLast();
-  Node *prev = getIndex(index -1);
-  Node *temp = prev->next;
+  LLNode *prev = getIndex(index -1);
+  LLNode *temp = prev->next;
 
   prev->next = temp->next;
   delete temp;
@@ -166,12 +166,12 @@ void LinkedList::deleteAt(int index)
 }
 void LinkedList::reverseList()
 {
-  Node *temp = head;
+  LLNode *temp = head;
   head = tail;
   tail = temp;
 
-  Node *after = temp->next;
-  Node *before = nullptr;
+  LLNode *after = temp->next;
+  LLNode *before = nullptr;
 
   for(int i = 0; i < length; i++)
   {
@@ -183,18 +183,17 @@ void LinkedList::reverseList()
 
 }
 
-
 void LinkedList::getHead()
 {
-  cout << "Head: " << head->value << endl;
+  std::cout << "Head: " << head->value << std::endl;
 }
 
 void LinkedList::getTail()
 {
-  cout << "Tail: " << tail->value << endl;
+  std::cout << "Tail: " << tail->value << std::endl;
 }
 
 void LinkedList::getLength()
 {
-  cout << "Length: " << length << endl;
+  std::cout << "Length: " << length << std::endl;
 }
